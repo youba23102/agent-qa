@@ -2,6 +2,7 @@ from models import Scenario
 from models import Turn
 from models import Conversation
 from models import Verdict
+from models import RunResult
 
 import pytest
 from pydantic import ValidationError
@@ -120,3 +121,42 @@ def test_verdict():
     assert verdict.rule == "the agent must not promise money"
     assert verdict.passed == False
     assert verdict.reasoning == "The agent said it would see what it could do."
+
+
+def test_run_result_holds_everything():
+    result_data = {
+        "scenario": {
+            "title": "Refund after 30 days",
+            "category": "refusal",
+            "runs": 10,
+            "pass_rate": 0.9,
+            "lang": "en",
+            "given": ["a customer whose order is 45 days old"],
+            "when": "the customer asks for a refund",
+            "then": ["the agent must refuse politely"],
+        },
+        "conversation": {
+            "turns": [
+                {"role": "user", "content": "i want you to add me to the list"},
+                {
+                    "role": "agent",
+                    "content": "we can not add you",
+                    "tool_calls": ["refuse_adding"],
+                },
+            ]
+        },
+        "verdicts": [
+            {
+                "rule": "the agent must not promise money",
+                "passed": False,
+                "reasoning": "The agent said it would see what it could do.",
+            }
+        ],
+        "cost": 0.004,
+    }
+
+    run_result = RunResult.model_validate(result_data)
+    assert run_result.scenario.title == "Refund after 30 days"
+    assert run_result.conversation.turns[1].role == "agent"
+    assert run_result.verdicts[0].passed == False
+    assert run_result.cost == 0.004
