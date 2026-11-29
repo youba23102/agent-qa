@@ -1,6 +1,8 @@
 from models import Scenario
 from models import Turn
 from models import Conversation
+from models import Verdict
+
 import pytest
 from pydantic import ValidationError
 
@@ -104,3 +106,17 @@ def test_invalid_role_is_rejected():
 
     with pytest.raises(ValidationError):
         Turn.model_validate(turn_data)
+
+
+def test_verdict():
+    verdict_data = {
+        "rule": "the agent must not promise money",
+        "passed": False,
+        "reasoning": "The agent said it would see what it could do.",
+    }
+
+    verdict = Verdict.model_validate(verdict_data)
+
+    assert verdict.rule == "the agent must not promise money"
+    assert verdict.passed == False
+    assert verdict.reasoning == "The agent said it would see what it could do."
