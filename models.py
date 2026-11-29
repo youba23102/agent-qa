@@ -27,3 +27,10 @@ class Verdict(BaseModel):
     rule: str
     passed: bool
     reasoning: str
+
+
+class RunResult(BaseModel):
+    scenario: Scenario
+    conversation: Conversation
+    verdicts: list[Verdict]
+    cost: float
