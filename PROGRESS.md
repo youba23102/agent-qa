@@ -10,14 +10,14 @@
 - pytest: 3 tests on Scenario (1 positive, 2 negative) + mutation test
 - pytest : Turn calls and test tool_calls with default
 - pytest : Conversation model (turn object)
-
+------------ Step 2: 5 Pydantic models + 8 tests------
 
 
 Step 2: data models in models.py
 -designed the Scenario fields (name + type)
 
 ## Now
-Next: Literal for Turn.role + formatter.
+Next: Now → Step 3: Planner (generate_scenarios with structured output)
 
 
 
@@ -28,4 +28,4 @@ Next: Literal for Turn.role + formatter.
 - LiteLLM = our agents think. Adapter = HTTP to their chatbot. Python loop in the middle.
 
 ## Sessions
-- Oct 14, Oct 15, Oct 21, Oct 26, Nov 3, Nov 10, Nov 14 , Nov 16 , Nov 23–24 ,
+- Oct 14, Oct 15, Oct 21, Oct 26, Nov 3, Nov 10, Nov 14 , Nov 16 , Nov 23–24 ,Nov 25, Nov 28
