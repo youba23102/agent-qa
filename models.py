@@ -21,3 +21,9 @@ class Turn(BaseModel):
 
 class Conversation(BaseModel):
     turns: list[Turn]
+
+
+class Verdict(BaseModel):
+    rule: str
+    passed: bool
+    reasoning: str
